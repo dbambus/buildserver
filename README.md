@@ -1,12 +1,12 @@
 Buildserver
 ===========
 
-This repo contains a bashscript fetching our pdf documents from GitHub releases and a little python "client" for querying the buildstatus. And there are also some svg batches for the buildstatus.
+This repo contains a bashscript fetching our pdf documents from GitHub releases and a little python "client" for querying the buildstatus.
 
 Usage Server
 ------------
 
- 1. Copy the [`config.cfg.example`](config.cfg.example) to `config.example`.
+ 1. Copy the [`config.cfg.example`](config.cfg.example) to `config.cfg`.
 
  1. "Register" the name of each repo to be fetched in the `$repos` variable in `config.cfg`.
 
@@ -29,7 +29,7 @@ The release is created by a GitHub Action in the repo itself (see `pdf.yml` in [
 # Usage:
 # fetch all specified repos
 ./build.sh
-# fetch only the 6th and later repos
+# fetch only the 7th and later repos (the index starts at 0)
 ./build.sh 6
 ```
 
@@ -51,7 +51,7 @@ examples:
 Usage Client:
 -------------
 
- 1. Copy the [`config.cfg.example`](config.cfg.example) to `config.example`.
+ 1. Copy the [`config.cfg.example`](config.cfg.example) to `config.cfg`.
 
  2. Adapt the buildserver url in `config.cfg`
 
