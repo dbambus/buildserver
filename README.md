@@ -10,9 +10,9 @@ Usage Server
 
  1. "Register" the name of each repo to be fetched in the `$repos` variable in `config.cfg`.
 
- 1. Run [`build_cron.sh check`](build_cron.sh) in a cronjob as often as you like - it will return if the last build is still running. It runs a build if one was triggered or if the last one is older than one hour, so that a lost trigger does not leave outdated files forever.
+ 1. Run [`build_cron.sh check`](build_cron.sh) as often as you like (in the container, [`run_always.sh`](run_always.sh) does this in a loop) - it will return if the last build is still running. It runs a build if one was triggered or if the last one is older than one hour, so that a lost trigger does not leave outdated files forever.
  
- 1. from time to time, run `build_cron.sh clean` to trigger a complete fetch and a warning for output dirs which are no longer updated. `build_cron.sh force` does the same without the warning.
+ 1. `build_cron.sh force` fetches all repos at once, `build_cron.sh force_queued` only marks a fetch as pending.
  
  1. setup a webhook to `trigger_build.php`. Enable it for the event "release": the output of a repo changes when its GitHub Action has finished and created the release.
 
