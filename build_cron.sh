@@ -1,14 +1,14 @@
 #!/bin/bash
 
 # quick hack: this script may be started as often as you like,
-# it will launch a build process of none is running.
+# it will launch a build process if none is running.
 # Every build rebuilds the whole output dir, so output of repos which are no longer in the config disappears.
 
 cd "$(dirname $0)"
 
 LOCKFILE="state/build_running.lock"
 BUILD_PENDING_FILE="trigger/build_pending"
-DONE_FILE='state/build_done'
+DONE_FILE='state/cleanup_done'
 # changed when a run has finished without timeout
 LAST_SUCCESS_FILE='state/last-successful-run'
 REGULAR_BUILD_INTERVAL_MINUTES=60
