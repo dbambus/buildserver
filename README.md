@@ -12,7 +12,7 @@ Usage Server
 
  1. Run [`build_cron.sh check`](build_cron.sh) in a cronjob as often as you like - it will return if the last build is still running. It runs a build if one was triggered or if the last one is older than one hour, so that a lost trigger does not leave outdated files forever.
  
- 1. from time to time, run `build_cron.sh clean` to trigger a complete fetch and a warning for output dirs which are no longer updated. `build_cron.sh force` does the same without the warning.
+ 1. Each run rebuilds the whole output dir from the releases and replaces the old one, so output of repos which are no longer in the config disappears. If fetching a repo fails, its previous files are kept. `build_cron.sh force` triggers a run immediately.
  
  1. setup a webhook to `trigger_build.php`. Enable it for the event "release": the output of a repo changes when its GitHub Action has finished and created the release.
 
@@ -23,14 +23,11 @@ Fetching releases
 
 The buildserver does not build anything. For each repo in `$repos`, the file `output.tar.gz` is downloaded from the latest GitHub release of the repo (`<REPO_URL_PREFIX><repo>/releases/latest/download/output.tar.gz`) and its content is published like the `output/` directory of a built repo. If the download fails, the previously published files are kept.
 
-The release is created by a GitHub Action in the repo itself (see `pdf.yml` in [document-dummy](https://github.com/fau-fablab/document-dummy)). `$repos_release` is still accepted and handled like `$repos`.
+The release is created by a GitHub Action in the repo itself (see `pdf.yml` in [document-dummy](https://github.com/fau-fablab/document-dummy)).
 
 ```bash
-# Usage:
-# fetch all specified repos
+# Usage: fetch all specified repos
 ./build.sh
-# fetch only the 6th and later repos
-./build.sh 6
 ```
 
 Repository setup
